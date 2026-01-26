@@ -98,6 +98,10 @@ public class DocumentService : IDocumentService
             await connection.OpenAsync();
         }
 
+        //<=>: This represents the "Cosine Distance" operator in PostgreSQL. 
+        // It calculates the mathematical distance between the Question Vector 
+        // and the Document Chunk Vector.
+        // LIMIT {topK}: We only care about the top 3 (or 10) closest matches.
         var chunks = new List<DocumentChunk>();
         using var command = connection.CreateCommand();
         command.CommandText = $@"

@@ -27,9 +27,7 @@ function App() {
 
     connection.on('ReceiveComplete', () => {
       setIsStreaming(false);
-      const finalAnswer = accumulatedAnswer;
       accumulatedAnswer = '';
-      setMessages(prev => [...prev, { type: 'assistant', content: finalAnswer }]);
       setCurrentAnswer('');
     });
 
@@ -178,19 +176,7 @@ function App() {
               <strong style={{ color: 'white' }}>{msg.type === 'user' ? 'You' : 'Assistant'}:</strong> <span style={{ color: 'white' }}>{msg.content}</span>
             </div>
           ))}
-          {isStreaming && currentAnswer && (
-            <div
-              style={{
-                marginBottom: '10px',
-                padding: '10px',
-                backgroundColor: '#1b5e20',
-                borderRadius: '5px',
-                textAlign: 'left'
-              }}
-            >
-              <strong style={{ color: 'white' }}>Assistant:</strong> <span style={{ color: 'white' }}>{currentAnswer}</span>
-            </div>
-          )}
+
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
           <input
