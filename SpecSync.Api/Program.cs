@@ -5,6 +5,7 @@ using SpecSync.Infrastructure.Services;
 using LangChain.Providers.OpenAI;
 using Npgsql;
 using SpecSync.Api.Hubs;
+using OpenAI.Chat;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,6 +54,9 @@ var chatModel = new OpenAiChatModel(openAiProvider, "gpt-4o-mini");
 
 builder.Services.AddSingleton(embeddingModel);
 builder.Services.AddSingleton(chatModel);
+
+// Official OpenAI Client for Streaming
+builder.Services.AddSingleton(sp => new ChatClient("gpt-4o-mini", openAiApiKey));
 
 // Application services
 builder.Services.AddScoped<IDocumentService, DocumentService>();
