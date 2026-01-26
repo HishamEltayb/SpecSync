@@ -18,6 +18,7 @@ help:
 	@echo "  make logs      - Show logs from all services"
 	@echo "  make test      - Run backend tests"
 	@echo "  make build     - Build backend for production"
+	@echo " ASPNETCORE_ENVIRONMENT=Production dotnet run --configuration Release "
 	@echo ""
 	@echo "Quick Start:"
 	@echo "  1. make all    - Starts everything"
@@ -61,14 +62,6 @@ all:
 	@echo ""
 	@echo "Or use: make run-all-tmux (if tmux is installed)"
 
-# Run all services in tmux (requires tmux)
-run-all-tmux:
-	@echo "🚀 Starting all services in tmux..."
-	@tmux new-session -d -s specsync 'make db'
-	@tmux split-window -h -t specsync 'sleep 5 && make backend'
-	@tmux split-window -v -t specsync 'sleep 5 && make frontend'
-	@tmux attach -t specsync
-
 # Stop all services
 stop:
 	@echo "🛑 Stopping all services..."
@@ -93,11 +86,6 @@ build:
 	@echo "🏗️  Building backend for production..."
 	@cd SpecSync.Api && dotnet publish -c Release -o ./publish
 	@echo "✅ Build complete: SpecSync.Api/publish/"
-
-# Run backend tests
-test:
-	@echo "🧪 Running backend tests..."
-	@dotnet test
 
 # Install frontend dependencies
 install-frontend:
@@ -134,19 +122,3 @@ db-reset:
 	@sleep 5
 	@echo "✅ Database reset complete"
 
-db-shell:
-	@echo "🐘 Opening PostgreSQL shell..."
-	@docker exec -it specsync-postgres psql -U admin -d specsync
-
-# Quick status check
-status:
-	@echo "📊 Service Status:"
-	@echo ""
-	@echo "Docker containers:"
-	@docker ps --filter "name=specsync" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
-	@echo ""
-	@echo "Backend API:"
-	@lsof -i :5001 2>/dev/null | grep LISTEN || echo "Not running"
-	@echo ""
-	@echo "Frontend:"
-	@lsof -i :5173 2>/dev/null | grep LISTEN || echo "Not running"
