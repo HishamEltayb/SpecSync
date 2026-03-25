@@ -102,3 +102,4 @@ RAG is a technique where we fetch relevant data from our own database and feed i
 To do this efficiently, we use Vector Search. We convert both our PDF text and the user's question into embeddings (mathematical vectors). This allows us to search by semantic meaning rather than just keywords. For example, a user can search for 'salary' and find results about 'compensation' because they are mathematically close in vector space.
 
 <=>: This represents the "Cosine Distance" operator in PostgreSQL. It calculates the mathematical distance between the Question Vector and the Document Chunk Vector.
+# SpecSync
